@@ -9,7 +9,7 @@ const HeroSection = () => {
       {/* Gradient overlay */}
       <div className="absolute inset-0 before:absolute before:left-1/4 before:top-0 before:h-125 before:w-125 before:rounded-full before:bg-linear-to-r before:from-violet-600/20 before:to-indigo-600/20 before:blur-3xl" />
 
-      <div className="container relative mx-auto flex h-full flex-col items-center justify-center gap-5 px-4 md:px-10 py-24 md:flex-row md:py-28">
+      <div className="container relative mx-auto flex h-full flex-col items-center justify-center gap-5 px-4 md:px-20 py-24 md:flex-row md:py-28">
         {/* Content */}
         <div className="flex-1 space-y-8 text-center md:text-left">
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
