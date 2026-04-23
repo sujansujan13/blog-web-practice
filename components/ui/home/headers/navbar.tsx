@@ -21,7 +21,7 @@ export default function Navbar() {
             </Link>
           </div>
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center lg:gap-10 md:gap-2">
             <Link
               href={"/articles"}
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -51,7 +51,7 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <SearchInput />
             <ToggleMode />
-            <div className="flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-1">
               <Button>Login</Button>
               <Button>SignUp</Button>
             </div>

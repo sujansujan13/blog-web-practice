@@ -32,11 +32,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
+      suppressHydrationWarning //copied from shadcnui to avoid warning
       className={`${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider
+          // from shadcnUi
           attribute="class"
           defaultTheme="system"
           enableSystem
