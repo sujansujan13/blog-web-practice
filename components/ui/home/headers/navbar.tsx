@@ -6,6 +6,7 @@ import SearchInput from "./search-input";
 import { ToggleMode } from "./toggle-mode";
 import { Menu, Search, X } from "lucide-react";
 import { Input } from "../../input";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -93,10 +94,26 @@ export default function Navbar() {
                 )}
               </Button>
             </div>
-            <div className="hidden lg:flex items-center gap-1">
-              <Button>Login</Button>
-              <Button>SignUp</Button>
-            </div>
+
+            <Show when="signed-in">
+              <UserButton
+                appearance={{
+                  elements: {
+                    userButtonAvatarBox: "size-40",
+                  },
+                }}
+              />
+            </Show>
+            <Show when="signed-out">
+              <div className="hidden lg:flex items-center gap-1">
+                <SignInButton>
+                  <Button>Login</Button>
+                </SignInButton>
+                <SignUpButton>
+                  <Button>SignUp</Button>
+                </SignUpButton>
+              </div>
+            </Show>
           </div>
         </div>
 
@@ -148,18 +165,18 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Auth Buttons */}
-            {/* <SignedOut> */}
-            <div className="px-4 flex flex-col gap-2">
-              {/* <SignInButton> */}
-              <Button variant="outline" className="w-full">
-                Login
-              </Button>
-              {/* </SignInButton> */}
-              {/* <SignUpButton> */}
-              <Button className="w-full">Sign up</Button>
-              {/* </SignUpButton> */}
-            </div>
-            {/* </SignedOut> */}
+            <Show when="signed-out">
+              <div className="px-4 flex flex-col gap-2">
+                <SignInButton>
+                  <Button variant="outline" className="w-full">
+                    Login
+                  </Button>
+                </SignInButton>
+                <SignUpButton>
+                  <Button className="w-full">Sign up</Button>
+                </SignUpButton>
+              </div>
+            </Show>
           </div>
         )}
       </div>
