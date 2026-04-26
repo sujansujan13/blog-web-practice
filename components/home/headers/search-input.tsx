@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 import React from "react";
-import { Input } from "../../input";
+import { Input } from "@/components/ui/input";
 
 export default function SearchInput() {
   return (

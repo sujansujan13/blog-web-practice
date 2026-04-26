@@ -1,10 +1,10 @@
 // import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
-import { BlogFooter } from "@/components/ui/home/blog-footer";
-import Navbar from "@/components/ui/home/headers/navbar";
-import HeroSection from "@/components/ui/home/heroSection";
-import TopArticles from "@/components/ui/home/top-articles";
+import { BlogFooter } from "@/components/home/blog-footer";
+import Navbar from "@/components/home/headers/navbar";
+import HeroSection from "@/components/home/heroSection";
+import TopArticles from "@/components/home/top-articles";
 import Link from "next/link";
 
 export default function Home() {

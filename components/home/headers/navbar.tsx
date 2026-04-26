@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import React, { useEffect, useRef, useState } from "react";
-import { Button } from "../../button";
+import { Button } from "@/components/ui/button";
 import SearchInput from "./search-input";
 import { ToggleMode } from "./toggle-mode";
 import { Menu, Search, X } from "lucide-react";
-import { Input } from "../../input";
+import { Input } from "@/components/ui/input";
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 
 export default function Navbar() {
