@@ -21,7 +21,7 @@ import Link from "next/link";
 const LeftSidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <div >
+    <div>
       {/* Mobile SideBar */}
       {/* open={isOpen}: Tells the component whether it should currently be visible based on your React state.
       onOpenChange={setIsOpen}: This is a helper function. If a user clicks outside the menu or hits the "ESC" key, it automatically updates your isOpen state to false to close it. */}

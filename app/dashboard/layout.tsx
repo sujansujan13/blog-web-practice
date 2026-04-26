@@ -5,6 +5,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
   return (
     <div className="min-h-screen w-full">
       <div className="flex ">
+        {/* to make leftsidebar fixed for a dashboard page, layout page is generated */}
         <LeftSidebar />
         {/* flex-1 takes the remaining full-space  */}
         <div className="flex-1"> {children}</div>

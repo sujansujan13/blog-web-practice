@@ -37,7 +37,6 @@ const RecentArticles = () => {
             </TableHeader>
             <TableBody>
               <TableRow>
-                {" "}
                 <TableCell>Title</TableCell>
                 <TableCell>
                   <Badge

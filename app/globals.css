@@ -132,3 +132,20 @@
     @apply font-sans;
   }
 } 
+
+/* Fix the Border Visibility */
+.ql-toolbar.ql-snow, 
+.ql-container.ql-snow {
+  border-color: #3f3f46 !important; /* This is Tailwind's zinc-700 */
+}
+
+/* Fix the Placeholder Color */
+.ql-editor.ql-blank::before {
+  color: #a1a1aa !important; /* This is zinc-400, much more visible */
+  font-style: normal;
+}
+
+/* Ensure the text itself is white in dark mode */
+.ql-editor {
+  color: white;
+}
