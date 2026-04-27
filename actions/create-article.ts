@@ -11,6 +11,7 @@ import * as z from "zod";
 
 import { v2 as cloudinary, UploadApiResponse } from "cloudinary";
 import { error } from "console";
+import { prisma } from "@/prisma/prisma";
 
 cloudinary.config({
   cloud_name: "Process.env.",
@@ -64,6 +65,18 @@ export const createArticles = async (
     };
   }
 
+  const existingUser = await prisma.user.findUnique({
+    where: { clerkUserId: userId },
+  });
+
+  if (!existingUser) {
+    return {
+      errors: {
+        formErrors: ["user not found, please try again later"],
+      },
+    };
+  }
+
   // Image Validation
   const imageFile = formData.get("featuredImage") as File | null;
 
@@ -102,6 +115,33 @@ export const createArticles = async (
         featuredImage: ["Failed to upload image"],
       },
     };
+  }
+
+  // creating article and storing in neon db through prisma
+  try {
+    await prisma.articles.create({
+      data: {
+        title: result.data.title,
+        category: result.data.category,
+        content: result.data.content,
+        featuredImages: imageUrl,
+        authorId: userId,
+      },
+    });
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      return {
+        errors: {
+          formErrors: [error.message],
+        },
+      };
+    } else {
+      return {
+        errors: {
+          formErrors: ["some internal error occured"],
+        },
+      };
+    }
   }
 
   redirect("/dashboard");
