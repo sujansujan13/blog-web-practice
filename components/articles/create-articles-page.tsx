@@ -11,6 +11,7 @@ import { Input } from "../ui/input";
 import dynamic from "next/dynamic";
 // IMPORTANT: This line is what fixes those big arrows!
 import "react-quill-new/dist/quill.snow.css";
+import { Button } from "../ui/button";
 
 const ReactQuill = dynamic(() => import("react-quill-new"), {
   ssr: false,
@@ -68,8 +69,17 @@ const CreateArticlesPage = () => {
                 value={content}
                 onChange={setContent}
                 placeholder="Start Writing Something Amazing"
-                className="dark:placeholder:text-white"
               />
+            </div>
+            {/* publish and cancel button */}
+            <div className="flex  justify-end gap-x-1">
+              <Button
+                variant={"destructive"}
+                className="text-xs md:text-sm font-bold"
+              >
+                Cancel
+              </Button>
+              <Button className="text-xs md:text-sm">Publish Article</Button>
             </div>
           </form>
         </CardContent>
