@@ -9,6 +9,15 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import * as z from "zod";
 
+import { v2 as cloudinary, UploadApiResponse } from "cloudinary";
+import { error } from "console";
+
+cloudinary.config({
+  cloud_name: "Process.env.",
+  api_key: "my_key",
+  api_secret: "my_secret",
+});
+
 const createArticleSchema = z.object({
   title: z.string().trim().min(3, "Title must be at least 3 characters"),
   category: z.string().min(1, "Please select a category"),
@@ -51,6 +60,46 @@ export const createArticles = async (
     return {
       errors: {
         formErrors: ["You have to login first"],
+      },
+    };
+  }
+
+  // Image Validation
+  const imageFile = formData.get("featuredImage") as File | null;
+
+  if (!imageFile || imageFile.name === "undefined") {
+    return {
+      errors: {
+        featuredImage: ["Image File is required"],
+      },
+    };
+  }
+
+  const arrayBuffer = await imageFile.arrayBuffer();
+  const buffer = Buffer.from(arrayBuffer);
+
+  const UploadResponse: UploadApiResponse | undefined = await new Promise(
+    (resolve, reject) => {
+      const UploadStream = cloudinary.uploader.upload_stream(
+        { resource_type: "auto" },
+        (error, result) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve(result);
+          }
+        },
+      );
+      UploadStream.end(buffer);
+    },
+  );
+
+  const imageUrl = UploadResponse?.secure_url;
+
+  if (!imageUrl) {
+    return {
+      errors: {
+        featuredImage: ["Failed to upload image"],
       },
     };
   }

@@ -133,19 +133,33 @@
   }
 } 
 
-/* Fix the Border Visibility */
+/* 1. Fix the Borders - Using a subtle gray that works in both, 
+   or targeted colors for each mode */
 .ql-toolbar.ql-snow, 
 .ql-container.ql-snow {
-  border-color: #3f3f46 !important; /* This is Tailwind's zinc-700 */
+  border-color: #e4e4e7 !important; /* light mode: zinc-200 */
 }
 
-/* Fix the Placeholder Color */
+.dark .ql-toolbar.ql-snow, 
+.dark .ql-container.ql-snow {
+  border-color: #3f3f46 !important; /* dark mode: zinc-700 */
+}
+
+/* 2. Fix the Text Color - This is the main issue */
+.ql-editor {
+  color: #18181b; /* light mode: zinc-900 */
+}
+
+.dark .ql-editor {
+  color: #ffffff; /* dark mode: white */
+}
+
+/* 3. Fix the Placeholder Color */
 .ql-editor.ql-blank::before {
-  color: #a1a1aa !important; /* This is zinc-400, much more visible */
+  color: #71717a !important; /* light mode: zinc-500 */
   font-style: normal;
 }
 
-/* Ensure the text itself is white in dark mode */
-.ql-editor {
-  color: white;
+.dark .ql-editor.ql-blank::before {
+  color: #a1a1aa !important; /* dark mode: zinc-400 */
 }
