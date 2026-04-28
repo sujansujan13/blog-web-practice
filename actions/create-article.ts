@@ -42,6 +42,7 @@ export const createArticles = async (
   prevState: FormErrorTypes,
   formData: FormData,
 ): Promise<FormErrorTypes> => {
+  // IMPortant: We are using safeParse instead of parse because parse would throw an error and stop the execution if the validation fails, while safeParse returns an object with a success property that we can check to handle errors gracefully without crashing the server.
   const result = createArticleSchema.safeParse({
     title: formData.get("title"),
     category: formData.get("category"),

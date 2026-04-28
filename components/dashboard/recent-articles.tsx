@@ -11,8 +11,25 @@ import {
 } from "../ui/table";
 import { Badge } from "../ui/badge";
 import Link from "next/link";
+import { Prisma } from "@prisma/client";
 
-const RecentArticles = () => {
+// This code is using a powerful Prisma utility to create a dynamic TypeScript type. It is basically telling TypeScript: "Look at my database schema, look at my specific query, and generate a type that perfectly matches the data I'm about to receive."
+type RecentArticlesProps = {
+  articles: Prisma.ArticlesGetPayload<{
+    include: {
+      comments: true;
+      author: {
+        select: {
+          name: true;
+          email: true;
+          imageUrl: true;
+        };
+      };
+    };
+  }>[];
+};
+
+const RecentArticles = ({ articles }: RecentArticlesProps) => {
   return (
     <Card>
       <CardHeader>
@@ -23,47 +40,55 @@ const RecentArticles = () => {
           </Button>
         </div>
       </CardHeader>
-      <CardContent>
-        <div className="w-full overflow-x-auto">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Title</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Comments</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead>Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              <TableRow>
-                <TableCell>Title</TableCell>
-                <TableCell>
-                  <Badge
-                    variant={"secondary"}
-                    className="rounded-full text-green-800 bg-green-100"
-                  >
-                    Published
-                  </Badge>
-                </TableCell>
-                <TableCell>2</TableCell>
-                <TableCell>23 Dec</TableCell>
-                <TableCell>
-                  <div className="flex flex-wrap ">
-                    <Link href={`/dashboard/articles/${123}/edit`}>
-                      <Button variant={"secondary"} size={"sm"}>
-                        Edit
-                      </Button>
-                    </Link>
+      {!articles.length ? (
+        <CardContent>
+          <p className="text-sm text-muted-foreground">No recent articles.</p>
+        </CardContent>
+      ) : (
+        <CardContent>
+          <div className="w-full overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Title</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Comments</TableHead>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {articles.map((article) => (
+                  <TableRow key={article.id}>
+                    <TableCell>{article.title}</TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={"secondary"}
+                        className="rounded-full text-green-800 bg-green-100"
+                      >
+                        Published
+                      </Badge>
+                    </TableCell>
+                    <TableCell>{article.comments.length}</TableCell>
+                    <TableCell>{article.createdAt.toDateString()}</TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap ">
+                        <Link href={`/dashboard/articles/${article.id}/edit`}>
+                          <Button variant={"secondary"} size={"sm"}>
+                            Edit
+                          </Button>
+                        </Link>
 
-                    <DeleteButton />
-                  </div>
-                </TableCell>
-              </TableRow>
-            </TableBody>
-          </Table>
-        </div>
-      </CardContent>
+                        <DeleteButton />
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      )}
     </Card>
   );
 };
