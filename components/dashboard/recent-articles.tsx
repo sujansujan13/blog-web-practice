@@ -1,4 +1,5 @@
-import React from "react";
+"use client";
+import React, { startTransition } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
 import {
@@ -12,6 +13,8 @@ import {
 import { Badge } from "../ui/badge";
 import Link from "next/link";
 import { Prisma } from "@prisma/client";
+import { useFormStatus } from "react-dom";
+import { deleteArticle } from "@/actions/delete-article";
 
 // This code is using a powerful Prisma utility to create a dynamic TypeScript type. It is basically telling TypeScript: "Look at my database schema, look at my specific query, and generate a type that perfectly matches the data I'm about to receive."
 type RecentArticlesProps = {
@@ -72,14 +75,14 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
                     <TableCell>{article.comments.length}</TableCell>
                     <TableCell>{article.createdAt.toDateString()}</TableCell>
                     <TableCell>
-                      <div className="flex flex-wrap ">
+                      <div className="flex flex-wrap gap-1 ">
                         <Link href={`/dashboard/articles/${article.id}/edit`}>
                           <Button variant={"secondary"} size={"sm"}>
                             Edit
                           </Button>
                         </Link>
 
-                        <DeleteButton />
+                        <DeleteButton articleId={article.id} />
                       </div>
                     </TableCell>
                   </TableRow>
@@ -96,11 +99,22 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
 export default RecentArticles;
 
 // created delete button separately as we need a transition as it takes time to delete an article so it shows loading state
-const DeleteButton = () => {
+type deleteprops = {
+  articleId: string;
+};
+const DeleteButton = ({ articleId }: deleteprops) => {
+  const { pending } = useFormStatus();
   return (
-    <form action="">
-      <Button variant={"destructive"} size={"sm"}>
-        Delete
+    <form
+      action={() => {
+        startTransition(async () => {
+          await deleteArticle(articleId);
+        });
+      }}
+    >
+      {/* disabled during pending time */}
+      <Button disabled={pending} variant={"destructive"} size={"sm"}>
+        {pending ? "Loading" : "Delete"}
       </Button>
     </form>
   );

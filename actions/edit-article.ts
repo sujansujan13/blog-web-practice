@@ -9,18 +9,21 @@ import { error } from "console";
 import { prisma } from "@/prisma/prisma";
 import { revalidatePath } from "next/cache";
 
+// cloudinary configuration
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY,
   api_secret: process.env.CLOUDINARY_API_SECRET,
 });
 
+// ZOD validation Schema
 const editArticleSchema = z.object({
   title: z.string().trim().min(3, "Title must be at least 3 characters"),
   category: z.string().min(1, "Please select a category"),
   content: z.string().min(10, "Content is too short"),
 });
 
+// type of Error occurrence
 type FormErrorTypes = {
   errors: {
     title?: string[];
@@ -162,7 +165,6 @@ export const editArticles = async (
     }
   }
 
-  // revalidatePath is like a "Refresh Button" for the server's cache. When you call revalidatePath("/dashboard"), it tells the server to clear the cached version of the "/dashboard" page. The next time someone visits that page, the server will generate a fresh version with the latest data (like the new article you just created). This way, users will see the most up-to-date content without needing to manually refresh their browser. After revalidating, we redirect the user to the dashboard to see their new article.
   revalidatePath("/dashboard");
   redirect("/dashboard");
 };
