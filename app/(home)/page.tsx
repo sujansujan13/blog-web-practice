@@ -6,6 +6,8 @@ import Navbar from "@/components/home/headers/navbar";
 import HeroSection from "@/components/home/heroSection";
 import TopArticles from "@/components/home/top-articles";
 import Link from "next/link";
+import { Suspense } from "react";
+import { HiH1 } from "react-icons/hi2";
 
 export default function Home() {
   return (
@@ -19,10 +21,10 @@ export default function Home() {
               Featured Articles
             </h2>
             <p className="mt-4 text-lg text-gray-600 dark:text-gray-300">
-              {" "}
               Discover our most popular and trending content
             </p>
           </div>
+          <Suspense fallback={<h1>Loading...</h1>}></Suspense>
           <TopArticles />
           <div className="mt-12 text-center">
             <Link href={"/articles"}>

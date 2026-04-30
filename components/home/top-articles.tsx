@@ -32,7 +32,7 @@ export default async function TopArticles() {
         >
           <div className="p-6">
             {/* IMP: Dynamic */}
-            <Link href={`/articles/${1234}`}>
+            <Link href={`/articles/${article.id}`}>
               {/* image container */}
               <div className="relative mb-4 h-48 overflow-hidden w-full rounded-xl ">
                 <Image
