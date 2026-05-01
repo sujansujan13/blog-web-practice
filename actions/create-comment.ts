@@ -25,6 +25,7 @@ export const createComment = async (
   prevState: commentType,
   formData: FormData,
 ): Promise<commentType> => {
+  // WHAT is safeParse and why it is used here ?
   const result = createCommentSchema.safeParse({
     body: formData.get("body") as string,
   });

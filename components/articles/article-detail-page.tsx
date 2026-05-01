@@ -4,6 +4,7 @@ import LikeButton from "./like-button";
 import CommentList from "../comments /comment-list";
 import CommentInput from "../comments /comment-input";
 import { prisma } from "@/prisma/prisma";
+import { auth } from "@clerk/nextjs/server";
 
 //  difficult
 type articleProps = {
@@ -32,6 +33,19 @@ export default async function ArticleDetailPage({ article }: articleProps) {
       },
     },
   });
+
+  // fetching likes info form prisma for a article
+  const likes = await prisma.like.findMany({
+    where: { articleId: article.id },
+  });
+  // extract the info of user who is liking
+  const { userId } = await auth();
+  const user = await prisma.user.findUnique({
+    where: { clerkUserId: userId as string },
+  });
+  // check if user has already liked the article or not
+  // some() returns ture if there is an userid existed already
+  const isLiked: boolean = likes.some((likes) => likes.userId === user?.id);
   return (
     <div className="min-h-screen  bg-background ">
       <main className="container mx-auto px-4 py-12 sm:px-6 lg:px-8 space-y-4">
@@ -72,7 +86,7 @@ export default async function ArticleDetailPage({ article }: articleProps) {
             />
           </article>
           {/* like buttons and all  */}
-          <LikeButton />
+          <LikeButton articleId={article.id} likes={likes} isLiked={isLiked} />
           {/* CommentInput */}
           <CommentInput articleId={article.id} />
           {/* comment list  */}
