@@ -4,21 +4,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { prisma } from "@/prisma/prisma";
+import { fetchArticleByQuery } from "@/lib/fetch-article-by-query";
+import { Search } from "lucide-react";
 
-export default async function AllArticlesPage() {
-  const articles = await prisma.articles.findMany({
-    orderBy: { createdAt: "desc" },
-    include: {
-      comments: true,
-      author: {
-        select: {
-          name: true,
-          email: true,
-          imageUrl: true,
-        },
-      },
-    },
-  });
+type searchTextprops = {
+  searchText: string;
+};
+export default async function AllArticlesPage({ searchText }: searchTextprops) {
+  // fetch articles according to the query
+  const articles = await fetchArticleByQuery(searchText);
+  // DIFF:articles is an array, i forgot length func, it gave me errors
+  if (!articles.length) {
+    return <NoSearchResults />;
+  }
   return (
     <div className="grid gap-8 sm:grid-col-2 md:grid-cols-3 px-4">
       {articles.map((article) => (
@@ -67,6 +65,28 @@ export default async function AllArticlesPage() {
           </div>
         </Card>
       ))}
+    </div>
+  );
+}
+
+export function NoSearchResults() {
+  return (
+    <div className="flex flex-col items-center justify-center p-8 text-center">
+      {/* Icon */}
+      <div className="mb-4 rounded-full bg-muted p-4">
+        <Search className="h-8 w-8 text-muted-foreground" />
+      </div>
+
+      {/* Title */}
+      <h3 className="text-xl font-semibold text-foreground">
+        No Results Found
+      </h3>
+
+      {/* Description */}
+      <p className="mt-2 text-sm text-muted-foreground">
+        We could not find any articles matching your search. Try a different
+        keyword or phrase.
+      </p>
     </div>
   );
 }

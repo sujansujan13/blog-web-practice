@@ -7,7 +7,8 @@ import HeroSection from "@/components/home/heroSection";
 import TopArticles from "@/components/home/top-articles";
 import Link from "next/link";
 import { Suspense } from "react";
-import { HiH1 } from "react-icons/hi2";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Card } from "@/components/ui/card";
 
 export default function Home() {
   return (
@@ -24,8 +25,10 @@ export default function Home() {
               Discover our most popular and trending content
             </p>
           </div>
-          <Suspense fallback={<h1>Loading...</h1>}></Suspense>
-          <TopArticles />
+          <Suspense fallback={<AllArticlesPageSkeleton />}>
+            <TopArticles />
+          </Suspense>
+
           <div className="mt-12 text-center">
             <Link href={"/articles"}>
               <Button
@@ -40,5 +43,43 @@ export default function Home() {
       </section>
       <BlogFooter />
     </main>
+  );
+}
+
+export function AllArticlesPageSkeleton() {
+  return (
+    <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {Array.from({ length: 3 }).map((_, index) => (
+        <Card
+          key={index}
+          className="group relative overflow-hidden transition-all hover:shadow-lg"
+        >
+          <div className="p-6">
+            {/* Article Image Skeleton */}
+            <Skeleton className="mb-4 h-48 w-full rounded-xl bg-linear-to-br from-purple-100/50 to-blue-100/50 dark:from-purple-900/20 dark:to-blue-900/20" />
+
+            {/* Article Title Skeleton */}
+            <Skeleton className="h-6 w-3/4 rounded-lg" />
+
+            {/* Article Category Skeleton */}
+            <Skeleton className="mt-2 h-4 w-1/2 rounded-lg" />
+
+            {/* Author & Metadata Skeleton */}
+            <div className="mt-6 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                {/* Author Avatar Skeleton */}
+                <Skeleton className="h-8 w-8 rounded-full" />
+
+                {/* Author Name Skeleton */}
+                <Skeleton className="h-4 w-20 rounded-lg " />
+              </div>
+
+              {/* Date Skeleton */}
+              <Skeleton className="h-4 w-24 rounded-lg " />
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
   );
 }
