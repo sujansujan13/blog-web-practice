@@ -3,14 +3,27 @@ import ArticlesSearchInput from "@/components/articles/articles-search-input";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { fetchArticleByQuery } from "@/lib/fetch-article-by-query";
+import Link from "next/link";
 import React, { Suspense } from "react";
 
 type SerachType = {
-  searchParams: Promise<{ search?: string }>;
+  searchParams: Promise<{ search?: string; page?: string }>;
 };
+
+const ITEMS_PER_PAGE = 3;
+
 const page = async ({ searchParams }: SerachType) => {
   // diff: const searchText = (await searchParams).search || "";
   const searchText = (await searchParams).search || "";
+  // fetch articles according to the query
+
+  const currentPage = Number((await searchParams).page) || 1;
+  const skip = (currentPage - 1) * ITEMS_PER_PAGE;
+  const take = ITEMS_PER_PAGE;
+  const { articles, total } = await fetchArticleByQuery(searchText, skip, take);
+  const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
+
   return (
     <div className="min-h-screen bg-background ">
       <div className="container mx-auto px-4 md:px-8 py-12 sm:px-6 lg:text-5xl space-y-6">
@@ -22,25 +35,32 @@ const page = async ({ searchParams }: SerachType) => {
         {/* All Artciles Card */}
         {/* whole page is reloading when anything is searched so, to avoid this, we use suspense here  */}
         <Suspense fallback={<AllArticlesPageSkeleton />}>
-          <AllArticlesPage searchText={searchText} />
+          <AllArticlesPage articles={articles} />
         </Suspense>
 
         {/* pagination */}
         <div className="flex gap-1 items-center justify-center">
-          <Button variant={"outline"}>← Prev</Button>
-          <Button variant={"outline"} size={"sm"}>
-            1
-          </Button>
-          <Button variant={"outline"} size={"sm"}>
-            2
-          </Button>
-          <Button variant={"outline"} size={"sm"}>
-            3
-          </Button>
-          <Button variant={"outline"} size={"sm"}>
-            4
-          </Button>
-          <Button variant={"outline"}>Next →</Button>
+          <Link href={`?search=${searchText}&page=${currentPage - 1}`}>
+            <Button disabled={currentPage === 1} variant={"outline"}>
+              ← Prev
+            </Button>
+          </Link>
+
+          {Array.from({ length: totalPages }).map((_, index) => (
+            <Link key={index} href={`?search=${searchText}&page=${index + 1}`}>
+              <Button
+                variant={`${currentPage == index + 1 ? "destructive" : "ghost"}`}
+                size={"sm"}
+              >
+                {index + 1}
+              </Button>
+            </Link>
+          ))}
+          <Link href={`?search=${searchText}&page=${currentPage + 1}`}>
+            <Button disabled={currentPage === totalPages} variant={"outline"}>
+              Next →
+            </Button>
+          </Link>
         </div>
       </div>
     </div>

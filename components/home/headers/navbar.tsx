@@ -7,6 +7,7 @@ import { ToggleMode } from "./toggle-mode";
 import { Menu, Search, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { SearchAction } from "@/actions/search";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -122,14 +123,15 @@ export default function Navbar() {
           <div className="absolute top-16.25 left-0 w-full bg-background border-b shadow-xl lg:hidden py-6 space-y-4 z-50 animate-in fade-in slide-in-from-top-2">
             {/* Search Bar (Mobile) */}
             <div className="px-4">
-              <div className="relative">
+              <form action={SearchAction} className="relative">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
                   type="search"
+                  name="search"
                   placeholder="Search articles..."
                   className="pl-10 w-full focus-visible:ring-1"
                 />
-              </div>
+              </form>
             </div>
 
             {/* Mobile Navigation Links */}

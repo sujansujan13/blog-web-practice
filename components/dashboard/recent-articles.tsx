@@ -74,7 +74,7 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
                     <TableCell>{article.comments.length}</TableCell>
                     <TableCell>{article.createdAt.toDateString()}</TableCell>
                     <TableCell>
-                      <div className="flex flex-wrap gap-1 ">
+                      <div className="flex flex-wrap  gap-1 ">
                         <Link href={`/dashboard/articles/${article.id}/edit`}>
                           <Button variant={"secondary"} size={"sm"}>
                             Edit

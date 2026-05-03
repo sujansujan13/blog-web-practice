@@ -27,7 +27,7 @@ export default async function BlogDashboard() {
     prisma.comment.count(),
   ]);
   return (
-    <main className="flex-1 p-4 md:p-8 space-y-7 ">
+    <main className="max-w-full flex-1 p-4 md:p-8 space-y-7 ">
       <div className="flex items-center justify-between ">
         <div>
           <h1 className="text-xl md:text-2xl   font-bold">Blog Dashboard</h1>
