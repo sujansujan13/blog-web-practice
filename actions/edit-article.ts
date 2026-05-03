@@ -93,7 +93,9 @@ export const editArticles = async (
   let imageUrl = existingArticle.featuredImages;
 
   const imageFile = formData.get("featuredImage") as File | null;
-  if (imageFile && imageFile.name !== "undefined") {
+  // When a user submits a form without selecting an image file, the featuredImage field in the FormData doesn't return null as you might expect. Instead, it creates an empty File object.
+  // if (imageFile && imageFile.name !== "undefined") and we can use "" instead of undefined but checking size is more reliable
+  if (imageFile && imageFile.size > 0 && imageFile.name !== "undefined") {
     try {
       const arrayBuffer = await imageFile.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
