@@ -16,7 +16,7 @@ import { Pool } from "pg";
 // as { prisma: PrismaClient } then tells TypeScript: "Trust me, I'm putting a Prisma Client in here."
 //
 // IMP: It creates a "secret pocket" in the global memory of your computer that stays alive even when Next.js reloads your files.
-const globalForPrisma = global as unknown as { prisma: PrismaClient };
+const globalForPrisma = global as unknown as { prisma: PrismaClient }; 
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,

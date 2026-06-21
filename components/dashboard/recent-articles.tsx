@@ -48,7 +48,7 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
         </CardContent>
       ) : (
         <CardContent>
-          <div className="w-full overflow-x-auto">
+          <div className="w-full ">
             <Table>
               <TableHeader>
                 <TableRow>
@@ -62,7 +62,10 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
               <TableBody>
                 {articles.map((article) => (
                   <TableRow key={article.id}>
-                    <TableCell>{article.title}</TableCell>
+                    {/* to clip the article title on larger screens without causing the table to stretch or scroll horizontally ==>className="max-w-40 md:max-w-50 lg:max-w-62.5 truncate" */}
+                    <TableCell className="max-w-40 md:max-w-50 lg:max-w-62.5 truncate">
+                      {article.title}
+                    </TableCell>
                     <TableCell>
                       <Badge
                         variant={"secondary"}
@@ -74,7 +77,7 @@ const RecentArticles = ({ articles }: RecentArticlesProps) => {
                     <TableCell>{article.comments.length}</TableCell>
                     <TableCell>{article.createdAt.toDateString()}</TableCell>
                     <TableCell>
-                      <div className="flex flex-wrap  gap-1 ">
+                      <div className="flex lg:flex-row   gap-1 ">
                         <Link href={`/dashboard/articles/${article.id}/edit`}>
                           <Button variant={"secondary"} size={"sm"}>
                             Edit

@@ -55,7 +55,7 @@ export const createArticles = async (
       // Why the change or deprecated? flatten() loses the "path" information if you have nested objects (e.g., an article with an author object inside it).
       // treeifyError: This maintains the structure of your data while making the errors accessible.
       errors: result.error.flatten().fieldErrors,
-    };
+    }; 
   }
   // getting userId from clerk to check authentication
   const { userId } = await auth();

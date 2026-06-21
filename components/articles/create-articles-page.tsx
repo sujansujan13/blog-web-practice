@@ -4,12 +4,7 @@
 // import dynamic from 'next/dynamic';
 // const ReactQuill = dynamic(() => import("react-quill"), { ssr: false });
 "use client";
-import React, {
-  FormEvent,
-  startTransition,
-  useActionState,
-  useState,
-} from "react";
+import React, { startTransition, useActionState, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Label } from "../ui/label";
 import { Input } from "../ui/input";
@@ -18,7 +13,6 @@ import dynamic from "next/dynamic";
 import "react-quill-new/dist/quill.snow.css";
 import { Button } from "../ui/button";
 import { createArticles } from "@/actions/create-article";
-import { Span } from "next/dist/trace";
 
 const ReactQuill = dynamic(() => import("react-quill-new"), {
   ssr: false,
